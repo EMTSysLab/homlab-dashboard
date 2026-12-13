@@ -38,7 +38,7 @@ function App() {
   const [mobileNav, setMobileNav] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [isFullscreen, setIsFullscreen] = useState(Boolean(document.fullscreenElement))
-  const [lastUpdated, setLastUpdated] = useState('16:42')
+  const [lastUpdated] = useState(() => new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }))
 
   useEffect(() => {
     const syncFullscreen = () => setIsFullscreen(Boolean(document.fullscreenElement))
@@ -46,9 +46,6 @@ function App() {
     return () => document.removeEventListener('fullscreenchange', syncFullscreen)
   }, [])
 
-  const refreshView = () => {
-    setLastUpdated(new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }))
-  }
 
   const toggleFullscreen = async () => {
     try {
@@ -93,7 +90,7 @@ function App() {
         </div>
         <div className="topbar-actions">
           <span className="connection"><i />Sistema de demostración</span>
-          <button className="icon-button" onClick={refreshView} aria-label="Actualizar vista" title="Actualizar vista"><RefreshCw size={18} /></button>
+          <button className="icon-button" onClick={() => window.location.reload()} aria-label="Recargar página" title="Recargar página"><RefreshCw size={18} /></button>
           <button className="icon-button" onClick={toggleFullscreen} aria-label={isFullscreen ? 'Salir de pantalla completa' : 'Activar pantalla completa'} title={isFullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'}>{isFullscreen ? <Minimize2 size={18} /> : <Maximize2 size={18} />}</button>
           <button className="icon-button notification-button" aria-label="Notificaciones"><Bell size={18} /><i /></button>
           <div className="top-avatar">HL</div>
