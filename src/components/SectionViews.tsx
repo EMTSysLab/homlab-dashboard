@@ -2,7 +2,7 @@ import { useState } from 'react'
 import {
   Activity, Archive, CheckCircle2, CircleAlert, Cpu, Database,
   HardDrive, House, Lightbulb, Network, Server, ShieldCheck, Thermometer,
-  Wifi,
+  Wifi, Zap,
 } from 'lucide-react'
 import { backupJobs, events, infrastructure, services, smartHome } from '../data/mock'
 
