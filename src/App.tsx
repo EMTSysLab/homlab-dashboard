@@ -141,6 +141,15 @@ function App() {
               <div className="panel-heading"><div><h2>Actividad reciente</h2><p>Últimos eventos del sistema</p></div><button className="text-button" onClick={() => setSection('Eventos')}>Detalles →</button></div>
               {events.slice(0, 3).map(event => <div className="overview-event" key={event.time}><span className={`event-marker event-marker--${event.tone}`} /><div><strong>{event.title}</strong><small>{event.description}</small></div><time>{event.time}</time></div>)}
             </section>
+
+            <section className="panel overview-panel overview-health">
+              <div className="panel-heading"><div><h2>Salud global</h2><p>Comprobaciones del sistema</p></div><Status state="online" /></div>
+              <div className="overview-health-score"><strong>100%</strong><span>4 de 4 comprobaciones correctas</span></div>
+              <div className="overview-row"><span className="overview-symbol"><Server size={14} /></span><strong>Proxmox</strong><small>Conectividad</small><Status state="online" /></div>
+              <div className="overview-row"><span className="overview-symbol"><ShieldCheck size={14} /></span><strong>Rocky Linux</strong><small>Máquina virtual</small><Status state="online" /></div>
+              <div className="overview-row"><span className="overview-symbol"><Activity size={14} /></span><strong>Monitorización</strong><small>Collector</small><Status state="online" /></div>
+              <div className="overview-row"><span className="overview-symbol"><Archive size={14} /></span><strong>Backups</strong><small>Última copia</small><Status state="online" /></div>
+            </section>
           </div>
         </>}
 
