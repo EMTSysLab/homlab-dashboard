@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   Activity, Archive, Bell, Check, ChevronDown, CircleHelp, Cpu, Database,
-  Gauge, HardDrive, House, LayoutDashboard, Maximize2, Menu, Minimize2, MoreHorizontal, Network,
+  Gauge, HardDrive, House, LayoutDashboard, Maximize2, Menu, Minimize2, MoreHorizontal, Network, PanelLeftClose, PanelLeftOpen,
   Server, Settings, ShieldCheck, Thermometer, Wifi, X, Zap,
 } from 'lucide-react'
 import {
@@ -39,6 +39,7 @@ function Metric({ label, value, unit, icon: Icon, note }: {
 function App() {
   const [section, setSection] = useState<Section>('Resumen')
   const [mobileNav, setMobileNav] = useState(false)
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [period, setPeriod] = useState('24 horas')
   const [isFullscreen, setIsFullscreen] = useState(Boolean(document.fullscreenElement))
 
@@ -61,21 +62,22 @@ function App() {
   }
 
   return <div className="app-shell">
-    <aside className={`sidebar ${mobileNav ? 'sidebar--open' : ''}`}>
+    <aside className={`sidebar ${mobileNav ? 'sidebar--open' : ''} ${sidebarCollapsed ? 'sidebar--collapsed' : ''}`}>
       <div className="brand">
         <div className="brand-mark"><Activity size={21} strokeWidth={2.5} /></div>
-        <div><strong>HomLab</strong><span>CONTROL CENTER</span></div>
+        <div className="brand-copy"><strong>HomLab</strong><span>CONTROL CENTER</span></div>
+        <button className="icon-button collapse-toggle" onClick={() => setSidebarCollapsed(value => !value)} aria-label={sidebarCollapsed ? 'Expandir menú' : 'Contraer menú'} title={sidebarCollapsed ? 'Expandir menú' : 'Contraer menú'}>{sidebarCollapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}</button>
         <button className="icon-button mobile-close" onClick={() => setMobileNav(false)} aria-label="Cerrar menú"><X size={19} /></button>
       </div>
       <div className="nav-caption">PLATAFORMA</div>
       <nav>{navigation.map(({ label, icon: Icon }) => <button
         key={label} className={`nav-item ${section === label ? 'nav-item--active' : ''}`}
-        onClick={() => { setSection(label); setMobileNav(false) }}>
+        onClick={() => { setSection(label); setMobileNav(false) }} title={sidebarCollapsed ? label : undefined} aria-label={label}>
         <Icon size={18} /><span>{label}</span>{label === 'Eventos' && <b className="nav-count">4</b>}
       </button>)}</nav>
       <div className="sidebar-bottom">
         <div className="environment"><span className="environment-dot" /><div><strong>Entorno demo</strong><small>Datos de ejemplo</small></div></div>
-        <button className="nav-item"><Settings size={18} /><span>Configuración</span></button>
+        <button className="nav-item" title={sidebarCollapsed ? 'Configuración' : undefined} aria-label="Configuración"><Settings size={18} /><span>Configuración</span></button>
         <div className="profile"><div className="avatar">HL</div><div><strong>HomLab Admin</strong><small>Panel local</small></div><MoreHorizontal size={18} /></div>
       </div>
     </aside>
