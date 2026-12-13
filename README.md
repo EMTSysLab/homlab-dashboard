@@ -1,3 +1,5 @@
+# HomLab Dashboard
+
 # HomLab Control Center
 
 Responsive frontend prototype for the HomLab dashboard.
