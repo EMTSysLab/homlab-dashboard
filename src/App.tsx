@@ -8,6 +8,7 @@ import {
   Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts'
 import { backupJobs, events, infrastructure, resourceHistory, services, smartHome } from './data/mock'
+import SectionViews from './components/SectionViews'
 
 type Section = 'Resumen' | 'Infraestructura' | 'Servicios' | 'Backups' | 'Domótica' | 'Eventos'
 
@@ -148,11 +149,7 @@ function App() {
           </section>
         </>}
 
-        {section !== 'Resumen' && <section className="panel section-placeholder">
-          <div className="placeholder-icon">{section === 'Domótica' ? <House size={25} /> : section === 'Backups' ? <Archive size={25} /> : section === 'Eventos' ? <Activity size={25} /> : section === 'Servicios' ? <Network size={25} /> : <Server size={25} />}</div>
-          <h2>{section}</h2><p>Esta vista se desarrollará en la siguiente iteración del frontend.</p>
-          <button className="primary-button" onClick={() => setSection('Resumen')}>Volver al resumen</button>
-        </section>}
+        {section !== 'Resumen' && <SectionViews section={section} />}
 
         <footer className="footer"><span>HomLab Control Center <b>·</b> Prototipo frontend</span><span><ShieldCheck size={13} /> Sin conexión a sistemas reales</span></footer>
       </div>
