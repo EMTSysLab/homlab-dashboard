@@ -148,3 +148,31 @@
   .overview-grid { grid-template-columns: 1fr; }
   .overview-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+
+/* Use the tablet's available vertical space without introducing page scroll. */
+@media (min-width: 761px) and (max-width: 1100px) and (orientation: landscape) {
+  .overview-grid {
+    min-height: max(360px, calc(100vh - 250px));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    align-content: stretch;
+  }
+  .overview-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .overview-panel > .overview-row,
+  .overview-panel > .overview-event {
+    flex: 1 1 0;
+    min-height: 28px;
+  }
+  .overview-home .overview-home-stats {
+    flex: 1;
+    align-items: center;
+  }
+  .overview-home .overview-chips {
+    margin-top: auto;
+    padding-bottom: 4px;
+  }
+}
