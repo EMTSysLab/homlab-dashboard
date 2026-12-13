@@ -48,3 +48,46 @@
   .icon-button { width: 40px; height: 40px; }
   .panel-heading select, .date-button { min-height: 38px; }
 }
+
+
+/* Collapsible desktop/tablet navigation */
+.sidebar { transition: width .22s ease, padding .22s ease; }
+.main-content { transition: margin-left .22s ease; }
+.brand { position: relative; padding-bottom: 58px; }
+.collapse-toggle { position: absolute; right: 8px; top: 72px; width: 30px; height: 30px; background: #172230; }
+.sidebar--collapsed { width: 72px; padding-left: 10px; padding-right: 10px; }
+.sidebar--collapsed .brand { justify-content: center; padding-left: 0; padding-right: 0; }
+.sidebar--collapsed .brand-copy,
+.sidebar--collapsed .nav-caption,
+.sidebar--collapsed .nav-item > span,
+.sidebar--collapsed .nav-count,
+.sidebar--collapsed .environment > div,
+.sidebar--collapsed .profile > div,
+.sidebar--collapsed .profile > svg { display: none; }
+.sidebar--collapsed .collapse-toggle { right: 21px; }
+.sidebar--collapsed nav { gap: 7px; }
+.sidebar--collapsed .nav-item { justify-content: center; padding: 0; gap: 0; }
+.sidebar--collapsed .environment { justify-content: center; padding: 13px 0; }
+.sidebar--collapsed .profile { justify-content: center; padding: 14px 0 2px; }
+.sidebar--collapsed .sidebar-bottom > .nav-item { margin-top: 8px; }
+.sidebar--collapsed ~ .main-content { margin-left: 72px; }
+@media (min-width: 761px) and (max-width: 1100px) and (orientation: landscape) {
+  .sidebar--collapsed { width: 72px; }
+  .sidebar--collapsed ~ .main-content { margin-left: 72px; }
+}
+@media (max-width: 760px) {
+  .collapse-toggle { display: none; }
+  .brand { padding-bottom: 36px; }
+  .sidebar--collapsed { width: 260px; padding: 25px 16px 15px; }
+  .sidebar--collapsed .brand-copy,
+  .sidebar--collapsed .nav-caption,
+  .sidebar--collapsed .nav-item > span,
+  .sidebar--collapsed .nav-count,
+  .sidebar--collapsed .environment > div,
+  .sidebar--collapsed .profile > div,
+  .sidebar--collapsed .profile > svg { display: initial; }
+  .sidebar--collapsed .nav-item { justify-content: flex-start; padding: 0 11px; gap: 12px; }
+  .sidebar--collapsed .environment { justify-content: flex-start; padding: 12px 10px; }
+  .sidebar--collapsed .profile { justify-content: flex-start; padding: 17px 4px 2px; }
+  .sidebar--collapsed ~ .main-content { margin-left: 0; }
+}
