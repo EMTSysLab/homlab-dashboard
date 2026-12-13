@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   Activity, Archive, Bell, Check, ChevronDown, CircleHelp, Cpu, Database,
-  Gauge, HardDrive, House, LayoutDashboard, Menu, MoreHorizontal, Network,
+  Gauge, HardDrive, House, LayoutDashboard, Maximize2, Menu, Minimize2, MoreHorizontal, Network,
   Server, Settings, ShieldCheck, Thermometer, Wifi, X, Zap,
 } from 'lucide-react'
 import {
@@ -40,6 +40,25 @@ function App() {
   const [section, setSection] = useState<Section>('Resumen')
   const [mobileNav, setMobileNav] = useState(false)
   const [period, setPeriod] = useState('24 horas')
+  const [isFullscreen, setIsFullscreen] = useState(Boolean(document.fullscreenElement))
+
+  useEffect(() => {
+    const syncFullscreen = () => setIsFullscreen(Boolean(document.fullscreenElement))
+    document.addEventListener('fullscreenchange', syncFullscreen)
+    return () => document.removeEventListener('fullscreenchange', syncFullscreen)
+  }, [])
+
+  const toggleFullscreen = async () => {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen()
+      } else if (document.documentElement.requestFullscreen) {
+        await document.documentElement.requestFullscreen()
+      }
+    } catch (error) {
+      console.error('No se pudo cambiar el modo de pantalla completa:', error)
+    }
+  }
 
   return <div className="app-shell">
     <aside className={`sidebar ${mobileNav ? 'sidebar--open' : ''}`}>
@@ -71,6 +90,7 @@ function App() {
         </div>
         <div className="topbar-actions">
           <span className="connection"><i />Sistema de demostración</span>
+          <button className="icon-button" onClick={toggleFullscreen} aria-label={isFullscreen ? 'Salir de pantalla completa' : 'Activar pantalla completa'} title={isFullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'}>{isFullscreen ? <Minimize2 size={18} /> : <Maximize2 size={18} />}</button>
           <button className="icon-button notification-button" aria-label="Notificaciones"><Bell size={18} /><i /></button>
           <div className="top-avatar">HL</div>
         </div>
