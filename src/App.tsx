@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   Activity, Archive, Bell, Check, ChevronDown, Cpu, Database,
-  Gauge, HardDrive, House, LayoutDashboard, Maximize2, Menu, Minimize2, MoreHorizontal, Network, PanelLeftClose, PanelLeftOpen,
+  Gauge, HardDrive, House, LayoutDashboard, Maximize2, Menu, Minimize2, MoreHorizontal, Network, PanelLeftClose, PanelLeftOpen, RefreshCw,
   Server, Settings, ShieldCheck, X,
 } from 'lucide-react'
 import { backupJobs, events, infrastructure, services, smartHome } from './data/mock'
@@ -38,12 +38,17 @@ function App() {
   const [mobileNav, setMobileNav] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [isFullscreen, setIsFullscreen] = useState(Boolean(document.fullscreenElement))
+  const [lastUpdated, setLastUpdated] = useState('16:42')
 
   useEffect(() => {
     const syncFullscreen = () => setIsFullscreen(Boolean(document.fullscreenElement))
     document.addEventListener('fullscreenchange', syncFullscreen)
     return () => document.removeEventListener('fullscreenchange', syncFullscreen)
   }, [])
+
+  const refreshView = () => {
+    setLastUpdated(new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }))
+  }
 
   const toggleFullscreen = async () => {
     try {
@@ -88,6 +93,7 @@ function App() {
         </div>
         <div className="topbar-actions">
           <span className="connection"><i />Sistema de demostración</span>
+          <button className="icon-button" onClick={refreshView} aria-label="Actualizar vista" title="Actualizar vista"><RefreshCw size={18} /></button>
           <button className="icon-button" onClick={toggleFullscreen} aria-label={isFullscreen ? 'Salir de pantalla completa' : 'Activar pantalla completa'} title={isFullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'}>{isFullscreen ? <Minimize2 size={18} /> : <Maximize2 size={18} />}</button>
           <button className="icon-button notification-button" aria-label="Notificaciones"><Bell size={18} /><i /></button>
           <div className="top-avatar">HL</div>
@@ -98,7 +104,7 @@ function App() {
         <div className="page-heading">
           <div><div className="eyebrow">DOMINGO, 13 DE DICIEMBRE · ENTORNO FICTICIO</div><h1>{section === 'Resumen' ? 'Vista general' : section}</h1>
             <p>{section === 'Resumen' ? 'Estado de un vistazo de tu ecosistema digital.' : `Información de demostración · ${section.toLowerCase()}.`}</p></div>
-          <button className="date-button"><span>Última actualización · 16:42</span><ChevronDown size={15} /></button>
+          <button className="date-button"><span>Última actualización · {lastUpdated}</span><ChevronDown size={15} /></button>
         </div>
 
         {section === 'Resumen' && <>
