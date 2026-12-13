@@ -1,13 +1,10 @@
 import { useEffect, useState } from 'react'
 import {
-  Activity, Archive, Bell, Check, ChevronDown, CircleHelp, Cpu, Database,
+  Activity, Archive, Bell, Check, ChevronDown, Cpu, Database,
   Gauge, HardDrive, House, LayoutDashboard, Maximize2, Menu, Minimize2, MoreHorizontal, Network, PanelLeftClose, PanelLeftOpen,
-  Server, Settings, ShieldCheck, Thermometer, Wifi, X, Zap,
+  Server, Settings, ShieldCheck, X,
 } from 'lucide-react'
-import {
-  Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis,
-} from 'recharts'
-import { backupJobs, events, infrastructure, resourceHistory, services, smartHome } from './data/mock'
+import { backupJobs, events, infrastructure, services, smartHome } from './data/mock'
 import SectionViews from './components/SectionViews'
 
 type Section = 'Resumen' | 'Infraestructura' | 'Servicios' | 'Backups' | 'Domótica' | 'Eventos'
@@ -40,7 +37,6 @@ function App() {
   const [section, setSection] = useState<Section>('Resumen')
   const [mobileNav, setMobileNav] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
-  const [period, setPeriod] = useState('24 horas')
   const [isFullscreen, setIsFullscreen] = useState(Boolean(document.fullscreenElement))
 
   useEffect(() => {
