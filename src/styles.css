@@ -54,7 +54,7 @@
 .sidebar { transition: width .22s ease, padding .22s ease; }
 .main-content { transition: margin-left .22s ease; }
 .brand { position: relative; padding-bottom: 58px; }
-.collapse-toggle { position: absolute; right: 8px; top: 72px; width: 30px; height: 30px; background: #172230; }
+.collapse-toggle { position: absolute; right: 8px; top: 43px; width: 30px; height: 30px; background: #172230; }
 .sidebar--collapsed { width: 72px; padding-left: 10px; padding-right: 10px; }
 .sidebar--collapsed .brand { justify-content: center; padding-left: 0; padding-right: 0; }
 .sidebar--collapsed .brand-copy,
