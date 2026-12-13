@@ -62,7 +62,7 @@
 .sidebar--collapsed .nav-item > span,
 .sidebar--collapsed .nav-count,
 .sidebar--collapsed .environment > div,
-.sidebar--collapsed .profile > div,
+.sidebar--collapsed .profile > div:not(.avatar),
 .sidebar--collapsed .profile > svg { display: none; }
 .sidebar--collapsed .collapse-toggle { right: 21px; }
 .sidebar--collapsed nav { gap: 7px; }
@@ -84,7 +84,7 @@
   .sidebar--collapsed .nav-item > span,
   .sidebar--collapsed .nav-count,
   .sidebar--collapsed .environment > div,
-  .sidebar--collapsed .profile > div,
+  .sidebar--collapsed .profile > div:not(.avatar),
   .sidebar--collapsed .profile > svg { display: initial; }
   .sidebar--collapsed .nav-item { justify-content: flex-start; padding: 0 11px; gap: 12px; }
   .sidebar--collapsed .environment { justify-content: flex-start; padding: 12px 10px; }
